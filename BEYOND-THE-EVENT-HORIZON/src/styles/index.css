@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-void: #000000;
+  --color-deep: #05060a;
+  --color-ash: #9a978f;
+  --color-bone: #e8e6e1;
+  --color-plasma: #ff8a3d;
+  --color-ember: #ff5c1a;
+  --color-gold: #ffc46b;
+  --color-ice: #8fd4ff;
+}
+
+html {
+  background: #000;
+  scrollbar-width: thin;
+  scrollbar-color: #2a2a2a #000;
+}
+
+body {
+  margin: 0;
+  background: #000;
+  color: var(--color-bone);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(255, 138, 61, 0.35);
+  color: #fff;
+}
+
+/* ---- typography ---- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-ash) 75%, transparent);
+}
+
+.prose-space p {
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.85;
+  color: color-mix(in srgb, var(--color-bone) 78%, transparent);
+  font-weight: 300;
+}
+
+.hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(232, 230, 225, 0.28),
+    transparent
+  );
+}
+
+/* ---- cinematic text reveal ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(6px);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+  transition:
+    opacity 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.1s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* hero elements are animated by GSAP after load */
+.hero-anim {
+  opacity: 0;
+}
+
+@keyframes loadbar {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+.loadbar {
+  animation: loadbar 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* ---- lenis smooth scroll ---- */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---- scrollbars & misc ---- */
+canvas {
+  display: block;
+}
+
+.noscroll {
+  overflow: hidden;
+}
+
+@keyframes pulse-slow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+.pulse-slow {
+  animation: pulse-slow 3.5s ease-in-out infinite;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: drift 46s linear infinite;
+}
+
+@keyframes cue-drop {
+  0% {
+    transform: translateY(-110%);
+  }
+  100% {
+    transform: translateY(420%);
+  }
+}
+.cue-drop {
+  animation: cue-drop 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .marquee-track,
+  .pulse-slow,
+  .cue-drop,
+  .loadbar,
+  [style*="animation: spin"] {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
