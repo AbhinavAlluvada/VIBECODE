@@ -1,0 +1,158 @@
+/* ============================================================
+   LIVING PORTRAIT STAGE — WebGL canvas + CSS fallback
+   ============================================================ */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.stage__canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: pan-y;
+}
+
+.stage__poster {
+  position: absolute;
+  inset: 0;
+}
+
+.portrait {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.portrait__aura {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(82%, 620px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(var(--accent-rgb, 217, 77, 136), 0.36) 0%,
+    rgba(var(--accent2-rgb, 106, 85, 236), 0.2) 40%,
+    transparent 70%
+  );
+  filter: blur(8px);
+  animation: portraitAura 7s ease-in-out infinite alternate;
+}
+
+.portrait__rays {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(112%, 760px);
+  aspect-ratio: 1;
+  translate: -50% -46%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(var(--accent-rgb, 217, 77, 136), 0.22) 0deg 10deg,
+    transparent 10deg 28deg,
+    rgba(255, 255, 255, 0.28) 28deg 36deg,
+    transparent 36deg 52deg
+  );
+  -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 42%, transparent 70%);
+  mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 42%, transparent 70%);
+  opacity: 0.55;
+  animation: portraitRays 90s linear infinite;
+}
+
+.portrait__floor {
+  position: absolute;
+  left: 50%;
+  bottom: 2.5%;
+  z-index: 1;
+  width: min(72%, 460px);
+  height: 10%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at center, rgba(255, 255, 255, 0.85) 0%, rgba(var(--accent-rgb, 217, 77, 136), 0.3) 38%, transparent 72%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  filter: blur(3px);
+}
+
+.portrait__img--main {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4%;
+  z-index: 2;
+  width: auto;
+  height: 94%;
+  max-width: none;
+  margin: 0 auto;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 22px 26px rgba(35, 22, 44, 0.22));
+  animation: portraitFloat 6.4s ease-in-out infinite alternate;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.portrait__img--reflection {
+  display: none;
+}
+
+.portrait__shade {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  z-index: 1;
+  width: 42%;
+  height: 6%;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(35, 22, 44, 0.26), transparent 70%);
+  filter: blur(5px);
+}
+
+.portrait--still .portrait__aura,
+.portrait--still .portrait__rays,
+.portrait--still .portrait__img--main {
+  animation: none;
+}
+
+@keyframes portraitAura {
+  from {
+    opacity: 0.78;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    scale: 1.05;
+  }
+}
+
+@keyframes portraitRays {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes portraitFloat {
+  from {
+    translate: 0 0;
+    filter: drop-shadow(0 22px 26px rgba(35, 22, 44, 0.22)) brightness(1);
+  }
+  to {
+    translate: 0 -0.8%;
+    filter: drop-shadow(0 26px 30px rgba(35, 22, 44, 0.25)) brightness(1.025);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portrait__aura,
+  .portrait__rays,
+  .portrait__img--main {
+    animation: none;
+  }
+}
