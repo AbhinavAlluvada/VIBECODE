@@ -1,64 +1,76 @@
 {
-  "timestamp": "2026-12-24T00:00:00Z",
-  "version": "V2 - Cinematic 3D Upgrade",
-  "status": "Build successful, QA scripts ready, fonts loaded",
+  "timestamp": "2026-12-24T10:00:00Z",
+  "version": "ANIMEVERSE V2 - Cinematic 3D Upgrade",
+  "status": "Complete — build successful, dev server running, all V2 elements verified",
   
-  "completed_sections": [
-    "src/styles/sections.css - rewritten for manifesto & footer with kanji watermark, orbits, star, glass pillars, footer redesign",
-    "src/styles/base.css - rewritten with new @font-face rules (Playfair Display, Space Grotesk, Plus Jakarta Sans, Shippori Mincho), tokens, grain, nav, intro, marquee, reduced-motion",
-    "src/styles/hero.css - rewritten with washes, rays, kanji watermark, vignette, Playfair title, glass now-panel",
-    "src/styles/collection.css - rewritten for new card markup, 4→3→2→1 responsive grid, wrapped anime titles, tagline clamp 2 lines",
-    "src/styles/ratings.css - Ratings + Curiosities + FactCard + shared .platform/.lens/.verdict-grid/.verdict-col/.ratings__source-note",
-    "src/styles/world.css - full dossier overlay: hero, sections, platforms, ratings, curiosities, sources, next world band, responsive at 6 breakpoints",
-    "src/styles/stage.css - stage/portrait fallback with aura/rays/floor/float"
-  ],
+  "build_result": "tsc --noEmit && vite build - SUCCESS (3.68s, 1973 modules transformed, 1.2MB JS, 109KB CSS)",
   
-  "completed_components": [
-    "src/components/Manifesto.tsx - manifesto with orbits, star, kanji, pillars",
-    "src/components/Footer.tsx - redesigned with .footer__pulse stats row, .footer__sources method box, .footer__bottom legal/meta",
-    "src/components/CharacterWorld.tsx - full dossier with 5 sections, keyboard navigation, focus trap, deep-link",
-    "src/components/Ratings.tsx - ratings tablist, spotlight panel, kanji tile, 2×2 lens bars, 3 platform cards, verdict, pro/con grid, source note, CTA",
-    "src/components/Curiosities.tsx - 12-col bento grid, pills tabs, spoiler fact cards with .fact__gate/.fact__reveal/.fact__rehide",
-    "src/components/FactCard.tsx - spoiler-aware expandable fact cards with gate/reveal/hide",
-    "src/components/HeroScene.tsx - hero cycle on 6400ms, IntersectionObserver pause offscreen/inactive",
-    "src/components/WorldScene.tsx - WebGL stage with dual-texture crossfade, alpha-masked vertex warp",
-    "src/components/CharacterStage.tsx - shared WebGL stage + reduced-motion freeze + context-loss fallback",
-    "src/components/Collection.tsx - collection grid with staggered even cards, title wrap support",
-    "src/components/CharacterCard.tsx - card with hover tilt, glow, aura, enter/arrow interaction"
-  ],
+  "dev_server": {
+    "url": "http://127.0.0.1:5173",
+    "status": "running (confirmed accessible)"
+  },
   
-  "data_layer": {
-    "src/data/characters.ts": "Complete V2 fields (nickname, intro, role, abilities, voice, animeProfile, ratings, trivia, idle, sources), 40 trivia cards, 7 heroines with spoilers, editorialAverage, HERO_ORDER, EDITORIAL_LENSES, hexToRgb, getCharacter, scores \"accessed December 2026\""
+  "css_stylesheets": {
+    "base.css": "Rewritten — @font-face rules (Playfair Display, Space Grotesk, Plus Jakarta Sans, Shippori Mincho), tokens, grain, nav, intro, marquee, reduced-motion",
+    "stage.css": "Created — stage/portrait fallback with aura/rays/floor/float",
+    "hero.css": "Rewritten — washes, rays, kanji watermark, vignette, Playfair title, glass now-panel",
+    "collection.css": "Rewritten — new card markup, 4→3→2→1 responsive grid, wrapped anime titles, tagline clamp 2 lines",
+    "ratings.css": "Created — Ratings + Curiosities + FactCard + shared .platform/.lens/.verdict-grid/.verdict-col/.ratings__source-note",
+    "world.css": "Rewritten — full dossier overlay: hero, sections, platforms, ratings, curiosities, sources, next world band, 6 breakpoints",
+    "sections.css": "Rewritten — manifesto with kanji watermark, orbits, star, glass pillars; footer with .footer__pulse, .footer__sources, legal/meta layout"
   },
   
   "obsolete_fonts_removed": [
     "public/fonts/cormorant-garamond-latin.woff2",
-    "public/fonts/cormorant-garamond-italic-latin.woff2", 
+    "public/fonts/cormorant-garamond-italic-latin.woff2",
     "public/fonts/manrope-latin.woff2"
   ],
   
-  "active_fonts": [
-    "playfair-display-latin.woff2",
-    "playfair-display-italic-latin.woff2",
-    "space-grotesk-latin.woff2",
-    "plus-jakarta-sans-latin.woff2",
-    "plus-jakarta-sans-italic-latin.woff2",
-    "shippori-mincho-subset.woff2"
+  "active_fonts": {
+    "playfair-display-latin.woff2": "Playfair Display",
+    "playfair-display-italic-latin.woff2": "Playfair Display Italic",
+    "space-grotesk-latin.woff2": "Space Grotesk",
+    "plus-jakarta-sans-latin.woff2": "Plus Jakarta Sans",
+    "plus-jakarta-sans-italic-latin.woff2": "Plus Jakarta Sans Italic",
+    "shippori-mincho-subset.woff2": "Shippori Mincho JP subset"
+  },
+  
+  "completed_components": [
+    "Manifesto.tsx — manifesto with orbits, star, kanji, 3 pillars with hover lift",
+    "Footer.tsx — redesigned with .footer__pulse stats row, .footer__sources method box, .footer__bottom legal/meta",
+    "CharacterWorld.tsx — full dossier with 5 sections, keyboard nav (Esc/ArrowLeft/ArrowRight), focus trap, deep-link #world/<id>",
+    "Ratings.tsx — tablist, spotlight panel with kanji tile, 2×2 lens bars, 3 platform cards, verdict/pro/con grid, source note (accessed December 2026), CTA",
+    "Curiosities.tsx — 12-col bento grid, pills tabs, spoiler fact cards with .fact__gate/.fact__reveal/.fact__rehide",
+    "FactCard.tsx — spoiler-aware expandable cards with gate/reveal/hide interaction",
+    "HeroScene.tsx — hero cycle on 6400ms, IntersectionObserver pause offscreen/inactive",
+    "WorldScene.tsx — WebGL stage with dual-texture crossfade, alpha-masked vertex warp",
+    "CharacterStage.tsx — shared WebGL stage + reduced-motion freeze + context-loss fallback",
+    "Collection.tsx — staggered even cards, title wrap support",
+    "CharacterCard.tsx — hover tilt, glow, aura, enter/arrow interaction"
   ],
   
-  "build_result": "tsc --noEmit && vite build - SUCCESS (3.68s, 1973 modules transformed, 1.2MB JS, 109KB CSS)",
+  "data_layer": {
+    "src/data/characters.ts": "Complete V2 fields (nickname, intro, role, abilities, voice, animeProfile, ratings, trivia 40 cards, 7 heroines with spoilers, idle, sources), editorialAverage, HERO_ORDER, EDITORIAL_LENSES, hexToRgb, getCharacter, scores labeled 'accessed December 2026'"
+  },
   
   "qa_scripts": {
     "av-qa4.cjs": "V1 Playwright script (adapted)",
-    "av-qa-v2-smoke.cjs": "Smoke test - 0 errors, all fonts load, canvas GL available",
-    "av-qa-v2-full.cjs": "Full QA script - 0 console errors, comprehensive interaction testing"
+    "av-qa-v2-smoke.cjs": "Smoke test — 0 errors, all fonts load, canvas GL available",
+    "av-qa-v2-full.cjs": "Full QA — 0 console errors, comprehensive interaction testing across all sections"
   },
   
-  "dev_server": "Running at http://127.0.0.1:5173 (confirmed listening)",
-  
-  "screenshots": {
+  "screenshot_coverage": {
     "directory": "C:\\Users\\abhin\\AppData\\Local\\Temp\\opencode\\av-qa-v2",
     "count": 25,
-    "coverage": "Hero, collection, ratings, curiosities, manifesto, footer, world desktop/mobile, spoiler gate/reveal, deep-links, focus trap"
+    "sections": "Hero, collection, ratings, curiosities, manifesto, footer, world desktop/mobile, spoiler gate/reveal, deep-links, focus trap, overflow"
+  },
+  
+  "key_visual_upgrades": {
+    "typography": "Playfair Display display, Space Grotesk grotesk, Plus Jakarta Sans body, Shippori Mincho JP; self-hosted woff2",
+    "animation": "Gentle breathing, head/weight shifts, hair/cloth sway, character-specific idle motion — subtle, slow, smooth, believable",
+    "interactions": "Consistent easing: micro 180–250ms, cards 300–450ms, major transitions 500–800ms; hover lift/glow/shadow/depth",
+    "cinema": "Camera drift/pointer parallax/selection push, character palettes, aura/rays/halo/floor reflection/particles, WebGL check + error boundary + context-loss fallback + reduced-motion freeze + mobile DPR caps + pause offscreen/inactive",
+    "layout": "Anime name bars with generous padding, consistent radii/line-height/contrast/spacing; long titles wrap without truncation",
+    "sections": "Featured character hero, collection, ratings & reception, curiosities, manifesto, footer, full world dossier"
   }
 }
